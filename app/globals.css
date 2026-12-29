@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+:root { --bg: #111318; --panel: #20232b; --accent: #b83a48; --accent-ink: #e5737f; --ink: #f4f4f5; --muted: #858b98; --line: #31353f; color-scheme: dark; }
+:root[data-theme="light"] { --bg: #f4f4f5; --panel: #ffffff; --accent-ink: #9d2c39; --ink: #111318; --muted: #5a606d; --line: #dcdde2; color-scheme: light; }
+
+@theme inline {
+  --color-bg: var(--bg); --color-panel: var(--panel); --color-accent: var(--accent); --color-accent-ink: var(--accent-ink);
+  --color-ink: var(--ink); --color-muted: var(--muted); --color-line: var(--line);
+}
+
+body { background: var(--bg); color: var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
+
+@layer components {
+  .card { @apply rounded-xl border border-line bg-panel p-5 space-y-3 min-w-0; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line px-4 py-2 font-medium transition-colors cursor-pointer hover:border-muted focus-visible:outline-2 focus-visible:outline-accent-ink disabled:opacity-40 disabled:cursor-not-allowed; }
+  .btn-primary { @apply border-accent bg-accent text-white hover:brightness-110 hover:border-accent; }
+  .btn-sm { @apply min-h-9 px-3 py-1 text-sm; }
+  .input { @apply w-full min-h-11 rounded-lg border border-line bg-bg px-3 text-base focus-visible:outline-2 focus-visible:outline-accent-ink; }
+  .muted { @apply text-sm text-muted; }
+  .h2 { @apply text-lg font-semibold; }
+}
+
+.fade { animation: fade 0.25s ease-out; }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .fade { animation: none; } }
+
+.moment { width: 100%; max-width: 100%; height: 100%; max-height: 100%; border: 0; padding: 0; background: var(--bg); color: var(--ink); }
+.nudge { animation: nudge 1.4s ease-out infinite; }
+@keyframes nudge { 0% { box-shadow: 0 0 0 0 var(--accent-ink); } 70%, 100% { box-shadow: 0 0 0 14px transparent; } }
+@media (prefers-reduced-motion: reduce) { .nudge { animation: none; outline: 3px solid var(--accent-ink); outline-offset: 2px; } }
+.rise { animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes rise { from { opacity: 0; transform: scale(0.85); filter: blur(8px); } }
+@media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
